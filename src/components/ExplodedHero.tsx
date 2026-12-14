@@ -144,11 +144,12 @@ export function ExplodedHero({
     setPointer({ x: 0, y: 0 });
   };
 
-  const tvStyle = enable3D
-    ? {
-        transform: `translate(-50%, -50%) translateZ(40px) rotateY(${pointer.x * 14}deg) rotateX(${-pointer.y * 10}deg)`,
-      }
-    : undefined;
+  const tvStyle =
+    enable3D && !isLoadingIn
+      ? {
+          transform: `translate(-50%, -50%) translateZ(40px) rotateY(${pointer.x * 14}deg) rotateX(${-pointer.y * 10}deg)`,
+        }
+      : undefined;
 
   const holoLeftStyle = {
     transform: `perspective(900px) translate(${pointer.x * -24}px, ${pointer.y * -16}px) rotateY(${14 + pointer.x * 8}deg) translateZ(-60px)`,
@@ -225,6 +226,8 @@ export function ExplodedHero({
             const scale = 1 - t * 0.68;
             const opacity = t > 0.88 ? 0 : Math.max(0, 1 - t * 1.15);
             const isLit = activeSlotId === index;
+            const isDimmed = activeSlotId !== null && !isLit;
+            const effectiveOpacity = isDimmed ? opacity * 0.48 : opacity;
             const extraZ = isLit ? 65 : 22;
             const rotY = pos.rotY * (1 - t);
             const rotX = pos.rotX * (1 - t);
@@ -239,7 +242,7 @@ export function ExplodedHero({
                 style={{
                   left: `${leftPct}%`,
                   top: `${topPct}%`,
-                  opacity: isLoadingIn ? undefined : opacity,
+                  opacity: isLoadingIn ? undefined : effectiveOpacity,
                   pointerEvents: t > 0.7 ? 'none' : 'auto',
                   transform: isLoadingIn
                     ? undefined
