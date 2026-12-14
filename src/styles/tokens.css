@@ -1,0 +1,35 @@
+:root {
+  /* The Broadcast — 1960s TV-Broadcast / Atomic-Age Palette */
+  --navy: #0f1b2d;
+  --navy-deep: #070f1a;
+  --navy-card: #132238;
+  --teal: #1f7a8c;
+  --teal-glow: #38c6df;
+  --sky: #9fd3e0;
+  --orange: #e8712b;
+  --red: #b8412c;
+  --cream: #f3e7cf;
+  --mustard: #e0b23c;
+  --wood-dark: #3a2a20;
+  --wood-mid: #6b4a33;
+  --wood-light: #936848;
+
+  /* Typography (SIL OFL) */
+  --font-display: 'Bungee', Impact, sans-serif;
+  --font-title: 'Righteous', 'Trebuchet MS', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: 'Josefin Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Surfaces */
+  --max-width: 1180px;
+  --nav-height: 64px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Focus & Motion */
+  --focus-ring: 2px solid var(--mustard);
+  --focus-offset: 3px;
+  --ease-broadcast: cubic-bezier(0.22, 1, 0.36, 1);
+}
