@@ -1,12 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { content } from './content';
 import { useViewportCapabilities } from './hooks/useViewportCapabilities';
 import { BroadcastNav } from './components/BroadcastNav';
 import { ExplodedHero } from './components/ExplodedHero';
+import { WebGLErrorBoundary } from './components/WebGLErrorBoundary';
 import { ProgrammeSection } from './components/ProgrammeSection';
 import { ToolboxSection } from './components/ToolboxSection';
 import { AboutSection } from './components/AboutSection';
 import { SignOffFooter } from './components/SignOffFooter';
+
+const Broadcast3DCanvas = lazy(() => import('./components/Broadcast3DCanvas'));
 
 export function App() {
   const capabilities = useViewportCapabilities();
@@ -51,6 +54,17 @@ export function App() {
           activeSlotId={activeSlotId}
           onHoverSlot={setActiveSlotId}
           onSelectSlot={handleSelectSlot}
+          render3DCanvas={
+            capabilities.enable3D && capabilities.supportsWebGL
+              ? (state) => (
+                  <WebGLErrorBoundary fallback={null}>
+                    <Suspense fallback={null}>
+                      <Broadcast3DCanvas {...state} />
+                    </Suspense>
+                  </WebGLErrorBoundary>
+                )
+              : undefined
+          }
         />
         <ProgrammeSection
           slots={content.slots}
