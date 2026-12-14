@@ -108,7 +108,7 @@ describe('App — Step 1 full Broadcast portfolio integration', () => {
     // Sign-Off Footer
     const footer = document.getElementById('contact');
     expect(footer).toBeInTheDocument();
-    expect(within(footer!).getByText('OPEN TO ROLES')).toBeInTheDocument();
+    expect(within(footer!).getByText('OPEN TO POSITIONS')).toBeInTheDocument();
     expect(within(footer!).getByRole('link', { name: /email/i })).toHaveAttribute(
       'href',
       content.links.email,

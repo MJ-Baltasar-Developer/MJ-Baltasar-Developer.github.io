@@ -159,7 +159,7 @@ describe('ExplodedHero — static phone and reduced-motion fallbacks', () => {
     expect(screen.getByText('MJ BALTASAR')).toBeInTheDocument();
     expect(screen.getByText('Software Developer / Programmer')).toBeInTheDocument();
     expect(screen.getByText(content.pitch)).toBeInTheDocument();
-    expect(screen.getByText('OPEN TO ROLES')).toBeInTheDocument();
+    expect(screen.getByText('OPEN TO POSITIONS')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /email/i })).toHaveAttribute('href', content.links.email);
     expect(container.textContent).not.toContain('mjbaltasar0428@gmail.com');
 

@@ -19,7 +19,7 @@ export function SignOffFooter({ links, signoff, enable3D }: SignOffFooterProps) 
         <div className="pill-row">
           <span className="pill status">
             <span className="live-dot" aria-hidden="true" />
-            OPEN TO ROLES
+            OPEN TO POSITIONS
           </span>
           <a className="pill" href={links.email}>
             <MailIcon size={16} />
