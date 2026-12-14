@@ -305,19 +305,42 @@ export function Broadcast3DCanvas({
     }
     window.addEventListener('resize', handleResize, { passive: true });
 
-    const handleContextLost = (event: Event) => {
-      event.preventDefault();
-      setFailed(true);
-    };
-    canvas.addEventListener('webglcontextlost', handleContextLost, false);
-
     // Animation loop state
     let rafId = 0;
+    let disposed = false;
     let lastTime = performance.now();
     const smoothPointer = { x: 0, y: 0 };
     const tempVec = new THREE.Vector3();
 
+    const cleanup = () => {
+      if (disposed) return;
+      disposed = true;
+      window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', handleResize);
+      canvas.removeEventListener('webglcontextlost', handleContextLost, false);
+
+      for (const geo of geometries) {
+        geo.dispose();
+      }
+      for (const mat of materials) {
+        mat.dispose();
+      }
+      renderer?.dispose();
+      if (canvas.parentNode === container) {
+        container.removeChild(canvas);
+      }
+    };
+
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      cleanup();
+      setFailed(true);
+    };
+    canvas.addEventListener('webglcontextlost', handleContextLost, false);
+
     const animate = (now: number) => {
+      if (disposed) return;
       rafId = window.requestAnimationFrame(animate);
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
@@ -396,23 +419,7 @@ export function Broadcast3DCanvas({
 
     rafId = window.requestAnimationFrame(animate);
 
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      resizeObserver?.disconnect();
-      window.removeEventListener('resize', handleResize);
-      canvas.removeEventListener('webglcontextlost', handleContextLost, false);
-
-      for (const geo of geometries) {
-        geo.dispose();
-      }
-      for (const mat of materials) {
-        mat.dispose();
-      }
-      renderer?.dispose();
-      if (canvas.parentNode === container) {
-        container.removeChild(canvas);
-      }
-    };
+    return cleanup;
   }, []);
 
   if (failed) {

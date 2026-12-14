@@ -11,10 +11,11 @@
 - Completed Task 2 (Fetched & optimized all 4 real project screenshots from public READMEs into `public/screenshots/*.webp`, verified with `tests/assets.test.ts` — commit `5ebc81f`).
 - Completed Task 3 (Exploded 3D Hero, hover/focus-to-tune CRT TV, scroll convergence, transparent background holograms, static phone/reduced-motion fallback — reviewed & fixed, commits `97bb6d1`, `01dd41f`).
 - Completed Task 4 (Tonight's Programme with 16:9 README screenshots + 3D tilt/focus, Toolbox Control Room, AI Honesty, Sign-Off Footer, `14/14` tests passing, clean Vite build, desktop `1280×860` & phone `390px` browser screenshots captured & verified — reviewed & approved, commit `6ce75de`).
+- Completed Task 5 (Step 2: lazy-loaded Three.js WebGL `Broadcast3DCanvas` + `WebGLErrorBoundary`, code-split into separate async chunk `Broadcast3DCanvas-*.js`, `.holo-left` positioning polish, `webglcontextlost` cleanup fix — `21/21` tests passing).
+- Completed Task 6 (Final desktop `1280×860`/`1280×2600` & phone `390px` verification: confirmed Three.js chunk loads on desktop and is **never requested** on 390px phone; all 4 real README screenshots and transparent hologram cutouts verified).
 
 ## Next
-- Task 5: Step 2 — Add the lazy-loaded Three.js WebGL 3D layer (code-split, desktop + motion only, static fallback).
-- Task 6: Final verification, accessibility, keyboard focus, and hiring-manager beta-test pass.
+- Awaiting MJ's review of the final screenshots and explicit approval before creating any GitHub repo, pushing, or enabling GitHub Pages (per `AGENTS.md`).
 
 ## Session Log
-- 2026-12-14: Completed design brainstorming, created transparent cutouts for both uploaded photos, verified v2 exploded 3D mockup (desktop + static phone), and drafted the design spec in `docs/superpowers/specs/2026-12-14-portfolio-site-design.md`.
+- 2026-12-14: Designed, planned, built, reviewed, and verified the complete 2-step Broadcast portfolio site locally (Step 1 responsive static-first site + Step 2 lazy-loaded Three.js 3D layer; `21/21` tests passing, zero remote push).
