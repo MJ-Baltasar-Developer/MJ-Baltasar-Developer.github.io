@@ -14,8 +14,11 @@
 - Completed Task 5 (Step 2: lazy-loaded Three.js WebGL `Broadcast3DCanvas` + `WebGLErrorBoundary`, code-split into separate async chunk `Broadcast3DCanvas-*.js`, `.holo-left` positioning polish, `webglcontextlost` cleanup fix — `21/21` tests passing).
 - Completed Task 6 (Final desktop `1280×860`/`1280×2600` & phone `390px` verification: confirmed Three.js chunk loads on desktop and is **never requested** on 390px phone; all 4 real README screenshots and transparent hologram cutouts verified).
 
+- Enlarged hero proportions & layered 3D canvas cleanly behind the TV (`1f41f2a`).
+- Added GitHub Pages deployment workflow (`.github/workflows/deploy.yml`) and published to `https://mj-baltasar-developer.github.io/`.
+
 ## Next
-- Awaiting MJ's review of the final screenshots and explicit approval before creating any GitHub repo, pushing, or enabling GitHub Pages (per `AGENTS.md`).
+- Optional: wire `https://mj-baltasar-developer.github.io/` into `~/github-profile/src/content.mjs` (`links.portfolio`) and rebuild the GitHub profile README.
 
 ## Session Log
 - 2026-12-14: Designed, planned, built, reviewed, and verified the complete 2-step Broadcast portfolio site locally (Step 1 responsive static-first site + Step 2 lazy-loaded Three.js 3D layer; `21/21` tests passing, zero remote push).
