@@ -1,0 +1,197 @@
+/* ── SHARED BROADCAST SECTION LAYOUT ─────────────────────── */
+.broadcast-section {
+  position: relative;
+  z-index: 5;
+  padding: 52px 24px;
+  border-top: 1.5px solid #182b44;
+  scroll-margin-top: var(--nav-height);
+}
+
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.sec-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--mustard);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sec-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 3vw, 1.95rem);
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 767px) {
+  .broadcast-section {
+    padding: 34px 16px;
+  }
+
+  .sec-title {
+    margin-bottom: 18px;
+  }
+}
+
+/* ── THE TOOLBOX (CONTROL ROOM) ──────────────────────────── */
+.toolbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 16px;
+  perspective: 900px;
+}
+
+@media (max-width: 767px) {
+  .toolbox-grid {
+    grid-template-columns: 1fr;
+    perspective: none;
+  }
+}
+
+.tb-panel {
+  background: var(--navy-card);
+  border: 1.5px solid #244061;
+  border-top: 3px solid var(--mustard);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  transform-style: preserve-3d;
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.toolbox-grid:not(.is-static) .tb-panel:hover {
+  border-color: var(--orange);
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(232, 113, 43, 0.22);
+}
+
+.toolbox-grid.is-static .tb-panel {
+  transform-style: flat;
+  transition: none;
+}
+
+.tb-panel h3 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mustard);
+  margin-bottom: 12px;
+}
+
+.tb-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tb-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 5px 11px;
+  border-radius: 5px 13px 5px 13px;
+  background: #176272;
+  color: var(--cream);
+  transition: transform 140ms ease;
+}
+
+.toolbox-grid:not(.is-static) .tb-badge:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.toolbox-grid.is-static .tb-badge {
+  transition: none;
+}
+
+/* ── AI HONESTY & CRAFT (BEHIND THE BROADCAST) ───────────── */
+.ai-box {
+  background: rgba(31, 122, 140, 0.15);
+  border: 1.5px solid var(--teal);
+  border-left: 4px solid var(--mustard);
+  border-radius: 16px;
+  padding: 24px 26px;
+  max-width: 860px;
+  transform-style: preserve-3d;
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.ai-box.interactive:hover {
+  border-color: var(--teal-glow);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.42),
+    0 0 22px rgba(56, 198, 223, 0.22);
+}
+
+.ai-box.is-static {
+  transform-style: flat;
+  transition: none;
+}
+
+.ai-line {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--cream);
+  user-select: text;
+}
+
+@media (max-width: 767px) {
+  .ai-box {
+    padding: 18px 20px;
+  }
+
+  .ai-line {
+    font-size: 1rem;
+  }
+}
+
+/* ── SIGN-OFF FOOTER ─────────────────────────────────────── */
+.signoff {
+  text-align: center;
+  padding: 42px 24px 48px;
+  background: #060d18;
+  border-top: 2px solid var(--wood-mid);
+  scroll-margin-top: var(--nav-height);
+}
+
+.signoff.is-static .pill:hover {
+  transform: none;
+  box-shadow: 3px 3px 0 var(--orange);
+}
+
+.signoff.is-static .pill.status .live-dot {
+  animation: none;
+}
+
+.signoff-line {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  color: var(--mustard);
+  margin-top: 22px;
+}
+
+@media (max-width: 767px) {
+  .signoff {
+    padding: 32px 16px 38px;
+  }
+
+  .signoff-line {
+    letter-spacing: 0.14em;
+    font-size: 0.74rem;
+  }
+}
