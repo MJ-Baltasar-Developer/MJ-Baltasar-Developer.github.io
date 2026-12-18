@@ -45,9 +45,51 @@ describe('content integrity & anti-goals', () => {
     });
   });
 
-  it('contains zero forbidden terms', () => {
+  it('includes verified CV dossier data and 9 TV channels with distinct project themes', () => {
+    expect(content.channels).toHaveLength(9);
+    expect(content.channels.map((ch) => ch.id)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(content.channels.slice(5).map((ch) => ch.theme)).toEqual([
+      'dagui',
+      'agentcompgui',
+      'moss-run',
+      'kaioken-ag',
+    ]);
+    expect(content.channels.slice(5).map((ch) => ch.ambientMode)).toEqual([
+      'dagui',
+      'agentcompgui',
+      'moss-run',
+      'kaioken-ag',
+    ]);
+
+    expect(content.cv.experience).toHaveLength(4);
+    expect(content.cv.experience.map((e) => e.org)).toEqual([
+      'Salenga Law Firm',
+      'Lamina Studios, LLC',
+      'TJB Achacon Store',
+      'BG Communication Services',
+    ]);
+    expect(content.cv.research.map((r) => r.name)).toEqual(['Eatsplorer', 'MayonMergeTD']);
+    expect(content.cv.education.school).toContain('Bicol University');
+    expect(content.cv.leadership.map((l) => l.org)).toEqual([
+      'Google Developer Groups on Campus (GDGoC)',
+      'ACCESS Student Consortium',
+    ]);
+  });
+
+  it('contains zero forbidden terms or personal phone number', () => {
     const serialized = JSON.stringify(content).toLowerCase();
-    for (const bad of ['bitcoin', 'lightning', 'moreinlaw', 'bicol-u.edu.ph', 'payments']) {
+    for (const bad of [
+      'bitcoin',
+      'lightning',
+      'moreinlaw',
+      'bicol-u.edu.ph',
+      'payments',
+      'payment',
+      'xbtpay',
+      'paywall',
+      '+63 915',
+      '624 6643',
+    ]) {
       expect(serialized).not.toContain(bad);
     }
   });

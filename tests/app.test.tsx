@@ -123,26 +123,49 @@ describe('App — Step 1 full Broadcast portfolio integration', () => {
     );
     expect(within(footer!).getByText(content.signoff)).toBeInTheDocument();
 
-    // Anti-goals: never print raw email address or forbidden terms
+    // Broadcast Dossier (CV) section
+    const dossierSection = document.getElementById('dossier');
+    expect(dossierSection).toBeInTheDocument();
+    expect(
+      within(dossierSection!).getByRole('heading', { name: /experience, research/i }),
+    ).toBeInTheDocument();
+    expect(within(dossierSection!).getByText(/Salenga Law Firm/i)).toBeInTheDocument();
+    expect(within(dossierSection!).getByText(/Lamina Studios, LLC/i)).toBeInTheDocument();
+    expect(within(dossierSection!).getAllByText(/Eatsplorer/i).length).toBeGreaterThanOrEqual(1);
+    expect(within(dossierSection!).getAllByText(/Bicol University/i).length).toBeGreaterThanOrEqual(1);
+
+    // Anti-goals: never print raw email address, phone number, or forbidden terms
     const renderedText = (container.textContent ?? '').toLowerCase();
     expect(renderedText).not.toContain('mjbaltasar0428@gmail.com');
-    for (const forbidden of ['bitcoin', 'lightning', 'payments', 'moreinlaw', 'bicol-u.edu.ph']) {
+    for (const forbidden of [
+      'bitcoin',
+      'lightning',
+      'payments',
+      'payment',
+      'xbtpay',
+      'paywall',
+      'moreinlaw',
+      'bicol-u.edu.ph',
+      '+63 915',
+      '624 6643',
+    ]) {
       expect(renderedText).not.toContain(forbidden);
     }
   });
 
-  it('smooth-scrolls to the matching project card when a hero channel is clicked', () => {
-    mockViewport({ isDesktop: true });
+  it('smooth-scrolls to the matching dossier section when SCROLL TO DOSSIER is clicked on a CV channel', () => {
+    mockViewport({ isDesktop: false });
     render(<App />);
 
-    const targetCard = document.getElementById('project-moss-run')!;
+    const dossierEl = document.getElementById('dossier')!;
     const scrollIntoView = vi.fn();
-    targetCard.scrollIntoView = scrollIntoView;
+    dossierEl.scrollIntoView = scrollIntoView;
 
-    const ch3Btn = screen.getByRole('button', { name: /Moss-Run/i });
-    fireEvent.click(ch3Btn);
+    fireEvent.click(screen.getByRole('button', { name: '⏻ POWER ON' }));
+    fireEvent.click(screen.getByRole('button', { name: /CH 01/i }));
+    fireEvent.click(screen.getByRole('button', { name: /scroll to dossier/i }));
 
-    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'center' });
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
   });
 
   it('applies sibling dimming on desktop 3D hover/focus and stays static when enable3D is false', () => {

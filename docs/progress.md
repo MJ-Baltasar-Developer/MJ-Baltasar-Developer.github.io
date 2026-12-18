@@ -16,9 +16,17 @@
 
 - Enlarged hero proportions & layered 3D canvas cleanly behind the TV (`1f41f2a`).
 - Added GitHub Pages deployment workflow (`.github/workflows/deploy.yml`) and published to `https://mj-baltasar-developer.github.io/`.
+- Designed, planned, and implemented the **Full-Viewport CRT TV + Tactile 3D-Tilted Remote + CV Dossier** upgrade:
+  - Spec: `docs/superpowers/specs/2026-12-18-tv-remote-cv-design.md`
+  - Plan: `docs/superpowers/plans/2026-12-18-tv-remote-cv.md`
+  - Added verified CV details (Salenga Law Firm Linux/Docker/CI/CD/Rust only, Lamina Studios, TJB Achacon Store, BG Communication Services, Eatsplorer, MayonMergeTD, Bicol University, GDGoC, ACCESS) across `CH 01–04` and scrollable `#dossier` section (`DossierSection.tsx`).
+  - Built full-viewport `CrtTv.tsx` + `CrtAmbientCanvas.tsx`: starts powered OFF, CRT warm-up/power-off animations, live Home static (`CH 00`), channel-switch static snow & phosphor transition, unified `CH 04` card border styling, uncropped `object-fit: contain` project screenshots, and distinct per-channel color themes & ambient background animations (`DAGUI`, `AgentCompGUI`, `Moss-Run`, `Kaioken-AG`).
+  - Built `BroadcastHero.tsx` with the 3-beat Telltale-style opening (TV entrance → tactile 3D-tilted `MJ-60` remote + stylized atomic-age reaching hand → pulsing `[ ⏻ ] PRESS THE REMOTE` prompt, `↻ REPLAY INTRO`, keyboard shortcuts `P`/`0–8`/`↑`/`↓`/`Home`, and static mobile/reduced-motion mode).
+  - Verified `16/16` Vitest tests passing (including expanded anti-goal checks) and clean production build (`82.70 kB` gzip JS, `8.16 kB` gzip CSS).
 
 ## Next
-- Optional: wire `https://mj-baltasar-developer.github.io/` into `~/github-profile/src/content.mjs` (`links.portfolio`) and rebuild the GitHub profile README.
+- Ready to sync with remote and push to GitHub Pages (`https://mj-baltasar-developer.github.io/`) upon MJ's sign-off.
 
 ## Session Log
 - 2026-12-14: Designed, planned, built, reviewed, and verified the complete 2-step Broadcast portfolio site locally (Step 1 responsive static-first site + Step 2 lazy-loaded Three.js 3D layer; `21/21` tests passing, zero remote push).
+- 2026-12-18: Designed, planned, built, and polished the Full-Viewport CRT TV + Tactile 3D-Tilted Remote + Telltale Intro + Broadcast Dossier (CV) upgrade locally (`16/16` tests passing, clean Vite build, zero remote push).

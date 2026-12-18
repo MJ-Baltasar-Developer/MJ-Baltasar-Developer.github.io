@@ -40,6 +40,76 @@ export interface SiteLinks {
   linkedin: string;
 }
 
+export type ChannelTheme =
+  | 'broadcast'
+  | 'dagui'
+  | 'agentcompgui'
+  | 'moss-run'
+  | 'kaioken-ag';
+
+export type ChannelAmbientMode =
+  | 'home'
+  | 'cv'
+  | 'dagui'
+  | 'agentcompgui'
+  | 'moss-run'
+  | 'kaioken-ag';
+
+export interface CvExperienceItem {
+  org: string;
+  role: string;
+  meta: string;
+  summary: string;
+}
+
+export interface CvResearchItem {
+  name: string;
+  badge: string;
+  subtitle: string;
+  summary: string;
+  bullets: string[];
+  tags: string[];
+}
+
+export interface CvLeadershipRole {
+  title: string;
+  period: string;
+  detail: string;
+}
+
+export interface CvLeadershipItem {
+  org: string;
+  roles: string;
+  summary: string;
+  roleEntries: CvLeadershipRole[];
+  tags: string[];
+}
+
+export interface CvDossier {
+  location: string;
+  experience: CvExperienceItem[];
+  research: CvResearchItem[];
+  education: {
+    school: string;
+    degree: string;
+    honors: string;
+  };
+  awards: string[];
+  leadership: CvLeadershipItem[];
+}
+
+export interface TvChannelMeta {
+  id: number;
+  code: string;
+  shortLabel: string;
+  bank: 'home' | 'cv' | 'project';
+  bankLabel: string;
+  footerHint: string;
+  theme: ChannelTheme;
+  ambientMode: ChannelAmbientMode;
+  projectSlug?: string;
+}
+
 export interface SiteContent {
   name: string;
   kicker: string;
@@ -48,6 +118,8 @@ export interface SiteContent {
   aiLine: string;
   links: SiteLinks;
   holograms: HologramConfig;
+  cv: CvDossier;
+  channels: TvChannelMeta[];
   slots: ProjectSlot[];
   toolbox: ToolboxGroup[];
   signoff: string;
@@ -77,6 +149,222 @@ export const content: SiteContent = {
     rightSrc: './holograms/mj-playful-cutout.png',
     rightAlt: 'Translucent cyan hologram silhouette of MJ Baltasar smiling',
   },
+
+  cv: {
+    location: 'Makati, Metro Manila, Philippines',
+    experience: [
+      {
+        org: 'Salenga Law Firm',
+        role: 'Programmer',
+        meta: 'Debian Linux · Docker · CI/CD · Rust',
+        summary:
+          'Worked in a Debian Linux environment with Docker and CI/CD pipelines. Completed training in Rust; studied Elliptic Curve Cryptography (ECDSA, Schnorr) and built a Rust library implementing ECDSA.',
+      },
+      {
+        org: 'Lamina Studios, LLC',
+        role: 'Artificial Intelligence Engineering Intern',
+        meta: 'Remote Operations · Python · Computer Vision',
+        summary:
+          'Engineered an adaptive route-optimization module in Python using the OSRM API and NetworkX (Dijkstra and A* algorithms) with interactive Folium maps, and production-tested computer vision pipelines (TensorFlow, OpenCV, Scikit-learn) for road defect, traffic, and container damage classification.',
+      },
+      {
+        org: 'TJB Achacon Store',
+        role: 'Frontend Developer',
+        meta: 'PlaSystem Inventory Management System · Contract',
+        summary:
+          'Conceptualized, drafted, and scaled a standalone retail inventory and POS application, building POS screens, live stock tracking, transaction history, and real-time analytics dashboards using Agile sprints.',
+      },
+      {
+        org: 'BG Communication Services',
+        role: 'IT Support & Infrastructure Operations Assistant',
+        meta: 'Part-time (~4 years, concurrent with studies)',
+        summary:
+          'Provided day-to-day systems administration and IT support; maintained high server uptime and led network restoration during critical infrastructure and physical segment outages.',
+      },
+    ],
+    research: [
+      {
+        name: 'Eatsplorer',
+        badge: '2× BEST PAPER · IEET CATEGORY',
+        subtitle:
+          'AI-Powered Food Discovery Chatbot (Full-Stack + ML) · BU Student R&D Forums',
+        summary:
+          'Lead Developer & ML Architect. Deployed React/Vite, FastAPI, RASA, and SQLite end-to-end; cleaned and annotated ~40,000 localized restaurant reviews; fine-tuned DeBERTa v3 for Aspect-Based Sentiment Analysis (macro F1 0.9699); ~78% intent accuracy across 17 intents, ~97% entity accuracy across 6 types, SUS score 79.60, and 87.1% user satisfaction.',
+        bullets: [
+          'Lead Developer & ML Architect — directed end-to-end from research design through production deployment (React/Vite, FastAPI, RASA, SQLite).',
+          'Built a data pipeline collecting, cleaning, translating, and annotating ~40,000 localized restaurant reviews across four aspects.',
+          'Fine-tuned DeBERTa v3 (HuggingFace, PyTorch) for Aspect-Based Sentiment Analysis against two baseline models.',
+        ],
+        tags: ['MACRO F1 0.9699', '~97% ENTITY', 'SUS 79.60', '87.1% SATISFACTION'],
+      },
+      {
+        name: 'MayonMergeTD',
+        badge: '1ST RUNNER-UP · MYTHICAL BICOL GAME JAM 2025',
+        subtitle: 'Programmer & Pixel Artist, Voltes V Studios · Engine: Godot',
+        summary:
+          'Programmed core game logic (wave management, a 14-tier entity state machine, gold economy, player input); created pixel art for all 14 creature attack animations and documented the full GDD.',
+        bullets: [
+          'Programmed core game logic: wave management, 14-tier entity state machine, gold economy, and responsive player input.',
+          'Created original pixel art for all 14 creature attack animations.',
+          'Authored the complete Game Design Document (GDD) for the team.',
+        ],
+        tags: ['GODOT', 'GDSCRIPT', '14-TIER FSM', 'PIXEL ART'],
+      },
+    ],
+    education: {
+      school: 'Bicol University, College of Science',
+      degree: 'Bachelor of Science in Computer Science',
+      honors: "Dean's Lister 1st & 2nd Semester, SY 2025–2026 · Service Awardee (2022–2024)",
+    },
+    awards: [
+      'Best Paper — 21st BU Student Research & Development Forum, IEET Category (Eatsplorer)',
+      'Best Paper — BU College of Science Student R&D Forum, IEET Research Category (Eatsplorer)',
+      "Dean's Lister — Bicol University, College of Science (1st & 2nd Sem, SY 2025–2026)",
+      '1st Runner-Up — Regional Science Technology Festival Research Expo Ideathon (2026)',
+      '1st Runner-Up — Mythical Bicol Game Jam (2025)',
+      'Finalist — Ai.Ideas Regional Innovation Ideathon, Bicol University (2025)',
+    ],
+    leadership: [
+      {
+        org: 'Google Developer Groups on Campus (GDGoC)',
+        roles: 'Co-Lead (2025–2026) · Chief Technology Officer (2024–2025)',
+        summary:
+          'Managed technical event execution, cross-organization project proposals, and tabulation systems; coordinated DataCamp Scholarship, Ideathon, and Community Workshops while overseeing platform and website development.',
+        roleEntries: [
+          {
+            title: 'Co-Lead',
+            period: '2025–2026',
+            detail:
+              'Managed technical event execution, cross-organization project proposals, and tabulation system oversight.',
+          },
+          {
+            title: 'Chief Technology Officer',
+            period: '2024–2025',
+            detail:
+              'Coordinated DataCamp Scholarship, Ideathon, and Community Workshop initiatives; oversaw platform and website development.',
+          },
+        ],
+        tags: ['CO-LEAD', 'CTO', 'DATACAMP SCHOLARSHIP', 'IDEATHON'],
+      },
+      {
+        org: 'ACCESS Student Consortium',
+        roles: 'Technical Committee Head (2024–2025) · Creatives Committee Head (2023–2024)',
+        summary:
+          'Headed event technical operations, Discord server creation and moderation, deliverable assignation, and video editing.',
+        roleEntries: [
+          {
+            title: 'Technical Committee Head',
+            period: '2024–2025',
+            detail:
+              'Headed event technical operations; served as Discord server creator and moderator.',
+          },
+          {
+            title: 'Creatives Committee Head',
+            period: '2023–2024',
+            detail: 'Managed deliverable assignation and video editing for consortium events.',
+          },
+        ],
+        tags: ['TECH HEAD', 'CREATIVES HEAD', 'EVENT OPS', 'DISCORD'],
+      },
+    ],
+  },
+
+  channels: [
+    {
+      id: 0,
+      code: 'CH 00 · HOME BROADCAST',
+      shortLabel: 'HOME',
+      bank: 'home',
+      bankLabel: 'NOW PRESENTING',
+      footerHint: 'STATIC SIGNAL LIVE · PICK A CHANNEL ON THE REMOTE',
+      theme: 'broadcast',
+      ambientMode: 'home',
+    },
+    {
+      id: 1,
+      code: 'CH 01 · EXPERIENCE',
+      shortLabel: 'EXPERIENCE',
+      bank: 'cv',
+      bankLabel: 'CV DOSSIER',
+      footerHint: '4 ROLES · RUST, AI, FRONTEND, INFRASTRUCTURE',
+      theme: 'broadcast',
+      ambientMode: 'cv',
+    },
+    {
+      id: 2,
+      code: 'CH 02 · RESEARCH & JAM',
+      shortLabel: 'RESEARCH',
+      bank: 'cv',
+      bankLabel: 'CV DOSSIER',
+      footerHint: '2× BEST PAPER · 1ST RUNNER-UP GAME JAM',
+      theme: 'broadcast',
+      ambientMode: 'cv',
+    },
+    {
+      id: 3,
+      code: 'CH 03 · EDUCATION & AWARDS',
+      shortLabel: 'EDUCATION',
+      bank: 'cv',
+      bankLabel: 'CV DOSSIER',
+      footerHint: 'BICOL UNIVERSITY · BS COMPUTER SCIENCE',
+      theme: 'broadcast',
+      ambientMode: 'cv',
+    },
+    {
+      id: 4,
+      code: 'CH 04 · LEADERSHIP',
+      shortLabel: 'LEADERSHIP',
+      bank: 'cv',
+      bankLabel: 'CV DOSSIER',
+      footerHint: 'GDGoC & ACCESS STUDENT CONSORTIUM',
+      theme: 'broadcast',
+      ambientMode: 'cv',
+    },
+    {
+      id: 5,
+      code: 'CH 05 · 8:00 PM',
+      shortLabel: 'DAGUI',
+      bank: 'project',
+      bankLabel: 'PROJECT 01 · DAGUI',
+      footerHint: 'TAURI · REACT · THREE.JS WEBGPU · SQLITE',
+      theme: 'dagui',
+      ambientMode: 'dagui',
+      projectSlug: 'dagui',
+    },
+    {
+      id: 6,
+      code: 'CH 06 · 8:30 PM',
+      shortLabel: 'AGENTCOMP',
+      bank: 'project',
+      bankLabel: 'PROJECT 02 · AGENTCOMPGUI',
+      footerHint: 'EGUI · LOG PARSING · 143 TESTS',
+      theme: 'agentcompgui',
+      ambientMode: 'agentcompgui',
+      projectSlug: 'agentcompgui',
+    },
+    {
+      id: 7,
+      code: 'CH 07 · 9:00 PM',
+      shortLabel: 'MOSS-RUN',
+      bank: 'project',
+      bankLabel: 'PROJECT 03 · MOSS-RUN',
+      footerHint: 'RUST → WASM · OFFLINE PWA',
+      theme: 'moss-run',
+      ambientMode: 'moss-run',
+      projectSlug: 'moss-run',
+    },
+    {
+      id: 8,
+      code: 'CH 08 · 9:30 PM',
+      shortLabel: 'KAIOKEN-AG',
+      bank: 'project',
+      bankLabel: 'PROJECT 04 · KAIOKEN-AG',
+      footerHint: 'AI AGENTS · PROMPT ENGINEERING',
+      theme: 'kaioken-ag',
+      ambientMode: 'kaioken-ag',
+      projectSlug: 'kaioken-ag',
+    },
+  ],
 
   slots: [
     {

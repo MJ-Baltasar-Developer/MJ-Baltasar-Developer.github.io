@@ -1,219 +1,142 @@
 import '@testing-library/jest-dom/vitest';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import { useState } from 'react';
-import { content } from '../src/content';
-import { BroadcastNav } from '../src/components/BroadcastNav';
-import { ExplodedHero } from '../src/components/ExplodedHero';
-import {
-  useViewportCapabilities,
-  type ViewportCapabilities,
-} from '../src/hooks/useViewportCapabilities';
+import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
+import App from '../src/App';
+
+function mockViewport({
+  isDesktop,
+  reducedMotion = false,
+}: {
+  isDesktop: boolean;
+  reducedMotion?: boolean;
+}) {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: vi.fn().mockImplementation((query: string) => ({
+      matches:
+        query === '(min-width: 768px)'
+          ? isDesktop
+          : query === '(prefers-reduced-motion: reduce)'
+            ? reducedMotion
+            : false,
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+    })),
+  });
+}
 
 afterEach(() => {
+  vi.useRealTimers();
   cleanup();
   vi.restoreAllMocks();
 });
 
-const desktopCapabilities: ViewportCapabilities = {
-  isDesktop: true,
-  prefersReducedMotion: false,
-  supportsWebGL: true,
-  enable3D: true,
-};
+describe('BroadcastHero — v3 TV + 3D-tilted Remote, Reaching Hand & Telltale Prompt', () => {
+  it('starts powered OFF, ignores channel keys while OFF, and powers ON to CH 00 with live static', () => {
+    vi.useFakeTimers();
+    mockViewport({ isDesktop: true });
+    const { container } = render(<App />);
 
-const phoneCapabilities: ViewportCapabilities = {
-  isDesktop: false,
-  prefersReducedMotion: false,
-  supportsWebGL: false,
-  enable3D: false,
-};
+    expect(container.querySelector('.crt-screen')).toHaveClass('is-off');
+    expect(screen.getByText(/SIGNAL STANDBY/i)).toBeInTheDocument();
 
-const reducedMotionCapabilities: ViewportCapabilities = {
-  isDesktop: true,
-  prefersReducedMotion: true,
-  supportsWebGL: true,
-  enable3D: false,
-};
+    // Channel keys ignored while OFF
+    fireEvent.keyDown(window, { key: '5' });
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(container.querySelector('.crt-screen')).toHaveClass('is-off');
 
-function StatefulHeroHarness({
-  capabilities,
-  onSelectSlot = vi.fn(),
-  render3DCanvas,
-}: {
-  capabilities: ViewportCapabilities;
-  onSelectSlot?: (slug: string) => void;
-  render3DCanvas?: (state: {
-    activeSlotId: number | null;
-    convergeProgress: number;
-    pointer: { x: number; y: number };
-  }) => React.ReactNode;
-}) {
-  const [activeSlotId, setActiveSlotId] = useState<number | null>(null);
-  return (
-    <ExplodedHero
-      content={content}
-      capabilities={capabilities}
-      activeSlotId={activeSlotId}
-      onHoverSlot={setActiveSlotId}
-      onSelectSlot={onSelectSlot}
-      render3DCanvas={render3DCanvas}
-    />
-  );
-}
-
-describe('BroadcastNav', () => {
-  it('renders brand mark, ON AIR tally, and section anchor links', () => {
-    render(<BroadcastNav name={content.name} />);
-    expect(screen.getByText('MJ BALTASAR')).toBeInTheDocument();
-    expect(screen.getByText('ON AIR')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'PROGRAMME' })).toHaveAttribute('href', '#programme');
-    expect(screen.getByRole('link', { name: 'TOOLBOX' })).toHaveAttribute('href', '#toolbox');
-    expect(screen.getByRole('link', { name: 'ABOUT' })).toHaveAttribute('href', '#about');
-    expect(screen.getByRole('link', { name: 'CONTACT' })).toHaveAttribute('href', '#contact');
-  });
-});
-
-describe('ExplodedHero — desktop with 3D motion enabled', () => {
-  it('renders 4 floating channel buttons, background holograms, signal beams, and grid floor', () => {
-    const render3DCanvas = vi.fn(() => <div data-testid="mock-3d-canvas" />);
-    const { container } = render(
-      <StatefulHeroHarness
-        capabilities={desktopCapabilities}
-        render3DCanvas={render3DCanvas}
-      />,
-    );
-
-    // Default TV state
-    expect(screen.getByText('NOW PRESENTING')).toBeInTheDocument();
-    expect(screen.getByText('MJ BALTASAR')).toBeInTheDocument();
-    expect(screen.getByText('Software Developer / Programmer')).toBeInTheDocument();
-
-    // 4 floating channel buttons
-    for (const slot of content.slots) {
-      const btn = screen.getByRole('button', { name: new RegExp(slot.name, 'i') });
-      expect(btn).toBeInTheDocument();
-      expect(btn).toHaveTextContent(slot.channel);
-    }
-
-    // 3D desktop layers present
-    expect(container.querySelector('.holo-layer')).toBeInTheDocument();
-    expect(container.querySelector('.beams-svg')).toBeInTheDocument();
-    expect(container.querySelector('.grid-floor')).toBeInTheDocument();
-    expect(screen.getByTestId('mock-3d-canvas')).toBeInTheDocument();
-    expect(render3DCanvas).toHaveBeenCalled();
-
-    // Contact pills: mailto link without plain-text email
-    const emailLink = screen.getByRole('link', { name: /email/i });
-    expect(emailLink).toHaveAttribute('href', content.links.email);
-    expect(container.textContent).not.toContain('mjbaltasar0428@gmail.com');
+    // Press P to Power ON
+    fireEvent.keyDown(window, { key: 'p' });
+    act(() => {
+      vi.advanceTimersByTime(550);
+    });
+    expect(container.querySelector('.crt-screen')).not.toHaveClass('is-off');
+    expect(container.querySelector('.crt-screen')).toHaveClass('home-static');
+    expect(screen.getByText('CH 00 · HOME BROADCAST')).toBeInTheDocument();
   });
 
-  it('tunes the CRT TV live on channel hover and keyboard focus, and selects on click', () => {
-    const onSelectSlot = vi.fn();
-    render(
-      <StatefulHeroHarness
-        capabilities={desktopCapabilities}
-        onSelectSlot={onSelectSlot}
-      />,
-    );
+  it('plays the 3-beat intro (TV -> remote & reaching hand -> Telltale prompt) and withdraws hand on Power ON', () => {
+    vi.useFakeTimers();
+    mockViewport({ isDesktop: true });
+    const { container } = render(<App />);
 
-    const ch1Btn = screen.getByRole('button', { name: /DAGUI/i });
-    fireEvent.mouseEnter(ch1Btn);
+    expect(container.querySelector('.broadcast-hero')).toHaveClass('intro-stage-0');
 
-    expect(screen.getByText('CH 01 · 8:00 TUNED IN')).toBeInTheDocument();
-    expect(screen.getByText('DAGUI · TAURI')).toBeInTheDocument();
-    const previewImg = screen.getByAltText(content.slots[0].screenshotAlt);
-    expect(previewImg).toHaveAttribute('src', content.slots[0].screenshotSrc);
+    act(() => {
+      vi.advanceTimersByTime(1400);
+    });
+    expect(container.querySelector('.broadcast-hero')).toHaveClass('intro-stage-2');
+    expect(container.querySelector('.reaching-hand')).toHaveClass('reaching');
+    expect(screen.getByRole('button', { name: /power on tv/i })).toBeInTheDocument();
 
-    fireEvent.mouseLeave(ch1Btn);
-    expect(screen.getByText('NOW PRESENTING')).toBeInTheDocument();
-
-    // Keyboard focus tunes the CRT TV
-    const ch2Btn = screen.getByRole('button', { name: /AgentCompGUI/i });
-    fireEvent.focus(ch2Btn);
-    expect(screen.getByText('CH 02 · 8:30 TUNED IN')).toBeInTheDocument();
-    expect(screen.getByText('AgentCompGUI · EGUI')).toBeInTheDocument();
-
-    fireEvent.blur(ch2Btn);
-    expect(screen.getByText('NOW PRESENTING')).toBeInTheDocument();
-
-    // Clicking calls onSelectSlot with slug
-    const ch3Btn = screen.getByRole('button', { name: /Moss-Run/i });
-    fireEvent.click(ch3Btn);
-    expect(onSelectSlot).toHaveBeenCalledWith('moss-run');
-  });
-});
-
-describe('ExplodedHero — static phone and reduced-motion fallbacks', () => {
-  it('renders clean static CRT TV without 3D layers on phone (< 768px)', () => {
-    const render3DCanvas = vi.fn(() => <div data-testid="mock-3d-canvas" />);
-    const { container } = render(
-      <StatefulHeroHarness
-        capabilities={phoneCapabilities}
-        render3DCanvas={render3DCanvas}
-      />,
-    );
-
-    expect(screen.getByText('NOW PRESENTING')).toBeInTheDocument();
-    expect(screen.getByText('MJ BALTASAR')).toBeInTheDocument();
-    expect(screen.getByText('Software Developer / Programmer')).toBeInTheDocument();
-    expect(screen.getByText(content.pitch)).toBeInTheDocument();
-    expect(screen.getByText('OPEN TO POSITIONS')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /email/i })).toHaveAttribute('href', content.links.email);
-    expect(container.textContent).not.toContain('mjbaltasar0428@gmail.com');
-
-    // No 3D layers or floating channel cards
-    expect(container.querySelector('.holo-layer')).not.toBeInTheDocument();
-    expect(container.querySelector('.beams-svg')).not.toBeInTheDocument();
-    expect(container.querySelector('.grid-floor')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /DAGUI/i })).not.toBeInTheDocument();
-    expect(render3DCanvas).not.toHaveBeenCalled();
+    // Click Telltale prompt -> hand presses then withdraws, TV turns ON
+    fireEvent.click(screen.getByRole('button', { name: /power on tv/i }));
+    act(() => {
+      vi.advanceTimersByTime(600);
+    });
+    expect(container.querySelector('.reaching-hand')).toHaveClass('withdrawn');
+    expect(container.querySelector('.crt-screen')).not.toHaveClass('is-off');
   });
 
-  it('renders clean static CRT TV without 3D layers when prefers-reduced-motion is enabled', () => {
-    const render3DCanvas = vi.fn(() => <div data-testid="mock-3d-canvas" />);
-    const { container } = render(
-      <StatefulHeroHarness
-        capabilities={reducedMotionCapabilities}
-        render3DCanvas={render3DCanvas}
-      />,
-    );
+  it('switches between CV channels (01-04) and themed project channels (05-08)', () => {
+    vi.useFakeTimers();
+    mockViewport({ isDesktop: true });
+    const { container } = render(<App />);
 
-    expect(screen.getByText('MJ BALTASAR')).toBeInTheDocument();
-    expect(screen.getByText('Software Developer / Programmer')).toBeInTheDocument();
-    expect(container.querySelector('.holo-layer')).not.toBeInTheDocument();
-    expect(container.querySelector('.beams-svg')).not.toBeInTheDocument();
-    expect(container.querySelector('.grid-floor')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /DAGUI/i })).not.toBeInTheDocument();
-    expect(render3DCanvas).not.toHaveBeenCalled();
-  });
-});
-
-describe('useViewportCapabilities', () => {
-  it('computes enable3D from matchMedia queries safely in jsdom', () => {
-    Object.defineProperty(window, 'matchMedia', {
-      writable: true,
-      value: vi.fn().mockImplementation((query: string) => ({
-        matches: query === '(min-width: 768px)',
-        media: query,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-      })),
+    fireEvent.click(screen.getByRole('button', { name: '⏻ POWER ON' }));
+    act(() => {
+      vi.advanceTimersByTime(550);
     });
 
-    function Probe() {
-      const caps = useViewportCapabilities();
-      return <pre data-testid="caps">{JSON.stringify(caps)}</pre>;
-    }
+    fireEvent.keyDown(window, { key: '1' });
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(screen.getByText('CH 01 · EXPERIENCE')).toBeInTheDocument();
+    expect(container.querySelector('.crt-tube')).not.toHaveAttribute('data-theme');
 
-    render(<Probe />);
-    const parsed = JSON.parse(screen.getByTestId('caps').textContent || '{}');
-    expect(parsed.isDesktop).toBe(true);
-    expect(parsed.prefersReducedMotion).toBe(false);
-    expect(parsed.enable3D).toBe(true);
-    expect(typeof parsed.supportsWebGL).toBe('boolean');
+    fireEvent.keyDown(window, { key: '5' });
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(container.querySelector('.crt-tube')).toHaveAttribute('data-theme', 'dagui');
+
+    fireEvent.keyDown(window, { key: 'ArrowDown' });
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(container.querySelector('.crt-tube')).toHaveAttribute('data-theme', 'agentcompgui');
+
+    fireEvent.keyDown(window, { key: '7' });
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(container.querySelector('.crt-tube')).toHaveAttribute('data-theme', 'moss-run');
+
+    fireEvent.keyDown(window, { key: '8' });
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(container.querySelector('.crt-tube')).toHaveAttribute('data-theme', 'kaioken-ag');
+  });
+
+  it('renders clean static remote on phone without reaching hand animation', () => {
+    mockViewport({ isDesktop: false });
+    const { container } = render(<App />);
+
+    expect(container.querySelector('.broadcast-hero')).toHaveClass('hero-static');
+    expect(container.querySelector('.reaching-hand')).not.toBeInTheDocument();
+    expect(container.querySelector('.remote-chassis')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '⏻ POWER ON' }));
+    expect(container.querySelector('.crt-screen')).not.toHaveClass('is-off');
+
+    fireEvent.click(screen.getByRole('button', { name: /CH 05/i }));
+    expect(container.querySelector('.crt-tube')).toHaveAttribute('data-theme', 'dagui');
   });
 });
