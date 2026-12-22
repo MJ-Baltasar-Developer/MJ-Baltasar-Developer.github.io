@@ -173,7 +173,7 @@ export function BroadcastHero({
 
       if (!isOn) return;
 
-      if (event.key >= '0' && event.key <= '8') {
+      if (event.key >= '0' && event.key <= '9') {
         event.preventDefault();
         handleChannelClick(Number(event.key));
       } else if (event.key === 'ArrowUp') {
@@ -307,7 +307,7 @@ export function BroadcastHero({
                   disabled={!isOn}
                   onClick={() => handleChannelClick(ch.id)}
                 >
-                  <span className="num">CH 0{ch.id}</span>
+                  <span className="num">CH {String(ch.id).padStart(2, '0')}</span>
                   {ch.shortLabel}
                 </button>
               ))}
@@ -315,7 +315,7 @@ export function BroadcastHero({
           </div>
 
           <div className="remote-kbd-hint">
-            KEYS: [P] POWER · [0–8] CHANNELS · [↑ / ↓] STEP
+            KEYS: [P] POWER · [0–9] CHANNELS · [↑ / ↓] STEP
           </div>
 
           {/* Stylized Atomic-Age Reaching Hand SVG */}

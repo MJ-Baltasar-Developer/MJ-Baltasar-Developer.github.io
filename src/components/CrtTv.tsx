@@ -116,7 +116,7 @@ export function CrtTv({
                   <p className="crt-home-pitch">{content.pitch}</p>
                   <div className="crt-home-guide">
                     <span className="crt-guide-pill">CH 01–04 · CV DOSSIER</span>
-                    <span className="crt-guide-pill">CH 05–08 · FEATURED PROJECTS</span>
+                    <span className="crt-guide-pill">CH 05–10 · FEATURED PROJECTS</span>
                   </div>
                 </div>
               )}
@@ -296,10 +296,20 @@ export function CrtTv({
                     PLAY LIVE ↗
                   </a>
                 )}
+                {projectSlot?.site && (
+                  <a
+                    className="crt-action-btn"
+                    href={projectSlot.site}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    DOWNLOAD / SITE ↗
+                  </a>
+                )}
                 {projectSlot && (
                   <>
                     <a
-                      className={`crt-action-btn${projectSlot.play ? ' alt' : ''}`}
+                      className={`crt-action-btn${projectSlot.play || projectSlot.site ? ' alt' : ''}`}
                       href={projectSlot.repo}
                       target="_blank"
                       rel="noopener noreferrer"

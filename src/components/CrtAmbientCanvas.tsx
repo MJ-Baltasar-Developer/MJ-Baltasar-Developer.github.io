@@ -222,6 +222,55 @@ export function CrtAmbientCanvas({
           aCtx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
           aCtx.fill();
         }
+      } else if (mode === 'pondo') {
+        for (let band = 0; band < 3; band++) {
+          aCtx.strokeStyle =
+            band === 1 ? 'rgba(251, 191, 36, 0.22)' : 'rgba(52, 211, 153, 0.24)';
+          aCtx.lineWidth = 2.5;
+          aCtx.beginPath();
+          for (let x = 0; x <= AMBIENT_W; x += 10) {
+            const y =
+              90 +
+              band * 95 +
+              Math.sin(x * 0.014 + t * (1.2 + band * 0.3) + band) * 26;
+            if (x === 0) aCtx.moveTo(x, y);
+            else aCtx.lineTo(x, y);
+          }
+          aCtx.stroke();
+        }
+        for (let i = 0; i < 14; i++) {
+          const cx = ((i * 54 + t * 34) % (AMBIENT_W + 40)) - 20;
+          const cy = 90 + (i % 3) * 95 + Math.sin(cx * 0.014 + t * 1.5 + (i % 3)) * 26;
+          aCtx.fillStyle =
+            i % 2 === 0 ? 'rgba(251, 191, 36, 0.55)' : 'rgba(52, 211, 153, 0.55)';
+          aCtx.beginPath();
+          aCtx.arc(cx, cy, 4, 0, Math.PI * 2);
+          aCtx.fill();
+        }
+      } else if (mode === 'brannygoose') {
+        aCtx.strokeStyle = 'rgba(86, 180, 245, 0.14)';
+        aCtx.lineWidth = 1;
+        for (let x = 0; x <= AMBIENT_W; x += 40) {
+          aCtx.beginPath();
+          aCtx.moveTo(x, 0);
+          aCtx.lineTo(x, AMBIENT_H);
+          aCtx.stroke();
+        }
+        for (let y = 0; y <= AMBIENT_H; y += 40) {
+          aCtx.beginPath();
+          aCtx.moveTo(0, y);
+          aCtx.lineTo(AMBIENT_W, y);
+          aCtx.stroke();
+        }
+        const sweepY = ((t * 58) % (AMBIENT_H + 60)) - 30;
+        aCtx.fillStyle = 'rgba(255, 122, 89, 0.14)';
+        aCtx.fillRect(0, sweepY, AMBIENT_W, 18);
+        aCtx.fillStyle = 'rgba(245, 183, 0, 0.42)';
+        for (let i = 0; i < 8; i++) {
+          const px = 40 + ((i * 80) % (AMBIENT_W - 80));
+          const py = 40 + ((i * 45 + Math.floor(t * 2) * 40) % (AMBIENT_H - 80));
+          aCtx.fillRect(px - 2, py - 2, 5, 5);
+        }
       }
     };
 

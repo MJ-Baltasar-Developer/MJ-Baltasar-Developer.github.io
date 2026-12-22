@@ -60,7 +60,7 @@ export function ProgrammeSection({
       aria-labelledby="programme-heading"
     >
       <div className="section-inner">
-        <p className="sec-kicker">ALL 4 SIGNALS TUNED IN</p>
+        <p className="sec-kicker">ALL 6 SIGNALS TUNED IN</p>
         <h2 className="sec-title" id="programme-heading">
           TONIGHT&apos;S PROGRAMME
         </h2>
@@ -142,6 +142,18 @@ export function ProgrammeSection({
                     >
                       <PlayIcon size={14} />
                       <span>PLAY IT NOW</span>
+                    </a>
+                  )}
+
+                  {slot.site && (
+                    <a
+                      className="slot-play"
+                      href={slot.site}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLinkIcon size={14} />
+                      <span>DOWNLOAD &amp; LIVE SITE</span>
                     </a>
                   )}
 

@@ -123,6 +123,18 @@ describe('BroadcastHero — v3 TV + 3D-tilted Remote, Reaching Hand & Telltale P
       vi.advanceTimersByTime(250);
     });
     expect(container.querySelector('.crt-tube')).toHaveAttribute('data-theme', 'kaioken-ag');
+
+    fireEvent.keyDown(window, { key: '9' });
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(container.querySelector('.crt-tube')).toHaveAttribute('data-theme', 'pondo');
+
+    fireEvent.keyDown(window, { key: 'ArrowDown' });
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(container.querySelector('.crt-tube')).toHaveAttribute('data-theme', 'brannygoose');
   });
 
   it('renders clean static remote on phone without reaching hand animation', () => {

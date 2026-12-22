@@ -7,7 +7,7 @@ export interface ProjectExtra {
 }
 
 export interface ProjectSlot {
-  channel: 'CH 01' | 'CH 02' | 'CH 03' | 'CH 04';
+  channel: 'CH 01' | 'CH 02' | 'CH 03' | 'CH 04' | 'CH 05' | 'CH 06';
   time: string;
   name: string;
   slug: string;
@@ -16,6 +16,7 @@ export interface ProjectSlot {
   desc: string;
   extras: ProjectExtra[];
   play?: string;
+  site?: string;
   chips: string[];
   screenshotSrc: string;
   screenshotAlt: string;
@@ -45,7 +46,9 @@ export type ChannelTheme =
   | 'dagui'
   | 'agentcompgui'
   | 'moss-run'
-  | 'kaioken-ag';
+  | 'kaioken-ag'
+  | 'pondo'
+  | 'brannygoose';
 
 export type ChannelAmbientMode =
   | 'home'
@@ -53,7 +56,9 @@ export type ChannelAmbientMode =
   | 'dagui'
   | 'agentcompgui'
   | 'moss-run'
-  | 'kaioken-ag';
+  | 'kaioken-ag'
+  | 'pondo'
+  | 'brannygoose';
 
 export interface CvExperienceItem {
   org: string;
@@ -364,6 +369,28 @@ export const content: SiteContent = {
       ambientMode: 'kaioken-ag',
       projectSlug: 'kaioken-ag',
     },
+    {
+      id: 9,
+      code: 'CH 09 · 10:00 PM',
+      shortLabel: 'PONDO',
+      bank: 'project',
+      bankLabel: 'PROJECT 05 · PONDO',
+      footerHint: 'REACT · ELECTRON · CAPACITOR · PWA',
+      theme: 'pondo',
+      ambientMode: 'pondo',
+      projectSlug: 'pondo',
+    },
+    {
+      id: 10,
+      code: 'CH 10 · 10:30 PM',
+      shortLabel: 'BRANNYGOOSE',
+      bank: 'project',
+      bankLabel: 'PROJECT 06 · BRANNYGOOSE',
+      footerHint: 'ELECTRON · LLAMA.CPP · LLAMA.RN · LOCAL RAG',
+      theme: 'brannygoose',
+      ambientMode: 'brannygoose',
+      projectSlug: 'brannygoose',
+    },
   ],
 
   slots: [
@@ -444,6 +471,44 @@ export const content: SiteContent = {
       screenshotSrc: './screenshots/kaioken-ag.webp',
       screenshotAlt: 'Screenshot of Kaioken-AG prompt engineering app',
     },
+    {
+      channel: 'CH 05',
+      time: '10:00',
+      name: 'Pondo',
+      slug: 'pondo',
+      repo: 'https://github.com/MJ-Baltasar-Developer/pondo',
+      shortSummary: 'Offline-first personal and household budgeting app',
+      desc: 'An offline-first personal and household budgeting app built for everyday users. It tracks monthly cashflow with visual money diagrams, a bill calendar, custom buckets, and a guided tour.',
+      extras: [
+        {
+          label: 'Why this stack',
+          text: 'exact integer centavo math with zero float drift · local IndexedDB with no accounts or cloud · ships as Windows desktop app, Android APK, and iOS/Web PWA on Cloudflare Workers.',
+        },
+      ],
+      site: 'https://mj-baltasar-developer.github.io/pondo/',
+      chips: ['REACT', 'ELECTRON', 'CAPACITOR', 'PWA'],
+      screenshotSrc: './screenshots/pondo.webp',
+      screenshotAlt: 'Screenshot of Pondo offline personal budgeting charts dashboard',
+    },
+    {
+      channel: 'CH 06',
+      time: '10:30',
+      name: 'BrannyGoose',
+      slug: 'brannygoose',
+      repo: 'https://github.com/MJ-Baltasar-Developer/brannygoose-downloads',
+      shortSummary: 'Private 100% offline local AI IT companion built for Dad',
+      desc: "A private, 100% offline AI IT companion built for my dad's daily workflow across FortiGate, 3CX, Microsoft 365, and PowerShell. Runs locally on Windows, Linux, or Android with zero cloud telemetry.",
+      extras: [
+        {
+          label: 'Under the hood',
+          text: 'bundled llama.cpp and llama.rn running Qwen3-VL and Gemma 4 on-device · reads error-screen photos offline · local Notes RAG and runbook checklists · Eco Mode keeps work laptops cool.',
+        },
+      ],
+      site: 'https://mj-baltasar-developer.github.io/brannygoose-downloads/',
+      chips: ['ELECTRON', 'LLAMA.CPP', 'LLAMA.RN', 'LOCAL RAG'],
+      screenshotSrc: './screenshots/brannygoose.webp',
+      screenshotAlt: 'Screenshot of BrannyGoose offline local AI IT companion download page and desktop preview',
+    },
   ],
 
   toolbox: [
@@ -453,7 +518,7 @@ export const content: SiteContent = {
       group: 'Back end and real-time',
       items: ['Node.js', 'Express', 'PostgreSQL', 'SQLite', 'WebRTC', 'Yjs (real-time collaboration)'],
     },
-    { group: 'Desktop', items: ['Tauri', 'egui'] },
+    { group: 'Desktop', items: ['Tauri', 'Electron', 'egui'] },
     { group: 'Testing and ops', items: ['Jest', 'Playwright', 'Docker', 'Linux'] },
   ],
 

@@ -127,6 +127,26 @@
   --ch-card-bg: rgba(28, 6, 10, 0.72);
 }
 
+.crt-tube[data-theme='pondo'] {
+  --ch-bg: radial-gradient(ellipse at 48% 38%, #0f5c4d, #0a3832 52%, #051c1a);
+  --ch-accent: #34d399;
+  --ch-accent-soft: rgba(52, 211, 153, 0.3);
+  --ch-card-border: rgba(52, 211, 153, 0.28);
+  --ch-chip-border: rgba(251, 191, 36, 0.48);
+  --ch-chip-text: #fde68a;
+  --ch-card-bg: rgba(5, 26, 23, 0.74);
+}
+
+.crt-tube[data-theme='brannygoose'] {
+  --ch-bg: radial-gradient(ellipse at 50% 40%, #0d4a82, #092c52 52%, #05152b);
+  --ch-accent: #ff7a59;
+  --ch-accent-soft: rgba(255, 122, 89, 0.3);
+  --ch-card-border: rgba(86, 180, 245, 0.32);
+  --ch-chip-border: rgba(245, 183, 0, 0.5);
+  --ch-chip-text: #ffe08a;
+  --ch-card-bg: rgba(6, 20, 40, 0.74);
+}
+
 .crt-screen.is-off .crt-tube {
   opacity: 0;
   transform: scaleX(0.01) scaleY(0.005);
