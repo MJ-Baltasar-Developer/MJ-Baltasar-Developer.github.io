@@ -105,7 +105,7 @@ export async function createScene(
     );
     o.frustumCulled = false;
     cloud.add(o);
-    return { list, o, g, want: 0 };
+    return { list, o, g, stale: true };
   };
   const inRayon = ([a, b]: [number, number]) => b === rayon || a === rayon || (rayonNeeds.has(a) && rayonNeeds.has(b));
   const lines = [
@@ -171,7 +171,9 @@ export async function createScene(
     id = 0,
     gone = false,
     seen = true,
-    done: (() => void) | undefined;
+    done: (() => void) | undefined,
+    calm = 0,
+    glowSize = 0;
   const rest = [
     [-0.42, 0.1],
     [-0.35, 0.08],
@@ -203,7 +205,14 @@ export async function createScene(
         const q = (time * 0.28 + j * 0.25) % 1;
         return 1.85 - q * 3.7;
       });
-    for (let i = 0; i < count; i++) {
+    // Dots and links are recalculated only while they change. A still globe only turns.
+    const moving = move < 1 || p < 1;
+    if (moving || dt === 0) {
+      calm = 0;
+      lines.forEach((l) => (l.stale = true));
+    } else calm += dt;
+    const dotsChange = calm < 1.5 || step === 4;
+    for (let i = 0; dotsChange && i < count; i++) {
       const j = i * 3,
         t = ease(clamp(move * 1.5 - (i / count) * 0.5)),
         e = ease(clamp(out * 1.7 - (((i * 37) % count) / count) * 0.7)),
@@ -232,17 +241,21 @@ export async function createScene(
       dots.setColorAt(i, c);
       if (i === rayon) {
         glow.position.copy(v);
-        glow.scale.setScalar(0.42 * e * (1 + Math.sin(time * 2.4) * 0.1));
+        glowSize = 0.42 * e;
       }
     }
-    dots.instanceMatrix.needsUpdate = true;
-    dots.instanceColor!.needsUpdate = true;
+    glow.scale.setScalar(glowSize * (1 + Math.sin(time * 2.4) * 0.1));
+    if (dotsChange) {
+      dots.instanceMatrix.needsUpdate = true;
+      dots.instanceColor!.needsUpdate = true;
+    }
     lines.forEach((l, n) => {
       const mat = l.o.material as THREE.LineBasicMaterial,
         want = lineLook[step][n] * (move > 0.75 ? 1 : 0) * (p > 0.95 ? 1 : 0);
       mat.opacity += (want - mat.opacity) * k * 1.2;
       l.o.visible = mat.opacity > 0.01;
-      if (!l.o.visible) return;
+      if (!l.o.visible || !l.stale) return;
+      l.stale = moving;
       const a = l.g.attributes.position.array as Float32Array;
       l.list.forEach(([x, y], q) => {
         a.set(now.subarray(x * 3, x * 3 + 3), q * 6);
@@ -330,6 +343,7 @@ export async function createScene(
       if (!(step >= 3 && i >= 3)) move = 0;
       if (step < 3 && i >= 3) spinAuto = 0;
       step = i;
+      calm = 0;
       wake();
     },
     close(cb) {
