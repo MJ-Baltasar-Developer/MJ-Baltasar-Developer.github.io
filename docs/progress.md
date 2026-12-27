@@ -6,7 +6,8 @@ Professional redesign, approved by MJ and published from `main` on 2026-12-27.
 - MJ decided not to show dates for the four jobs. Do not ask again.
 - Three.js and the TV, remote and channel code are removed. They remain in Git history before this change.
 - Pondo has a "Look inside" 3D view in `src/components/pondo-inside/`. Three.js loads only when it is opened. Phones and reduced motion get a still version. Its texts describe Pondo's real code, so recheck `layers.ts` when Pondo changes.
-- Next idea, not started: the same view for DAGUI. Later: collecting tech logos as 3D tokens. Rule: 3D is a bonus, never a gate before the work.
+- DAGUI has the same kind of view in `src/components/dagui-inside/`, built from its own lockfile. Both share `src/components/inside/InsideProject.tsx`. Recheck `steps.ts` when DAGUI changes, and rebuild `graph.json` with `scripts/dagui-graph.cjs`.
+- Next idea, not started: collecting tech logos as 3D tokens. Rule: 3D is a bonus, never a gate before the work.
 - The four mockups are in the `portfolio-repo-professional` folder on MJ's PC, not committed. Never merge them.
 - Everything below this section, except the last log line, describes the older TV version.
 
@@ -42,3 +43,4 @@ Professional redesign, approved by MJ and published from `main` on 2026-12-27.
 - 2026-12-18: Designed, planned, built, and polished the Full-Viewport CRT TV + Tactile 3D-Tilted Remote + Telltale Intro + Broadcast Dossier (CV) upgrade locally (`16/16` tests passing, clean Vite build, zero remote push).
 - 2026-12-27: Redesigned the site around shipped projects after comparing four mockups (MJ chose D). 23 tests pass, production build checked in Chrome at six widths, no axe violations on desktop or phone, all project links return 200. MJ approved publishing.
 - 2026-12-27: Added the "Look inside" 3D view to Pondo after MJ approved a mockup.
+- 2026-12-27: Added the DAGUI 3D view after MJ approved a mockup, and corrected the claim that all of its scanning works offline.

@@ -1,14 +1,9 @@
 // Pondo's real structure, checked in its source on 2026-12-27.
 // If Pondo changes, check these texts and file links again.
+import type { InsideStep } from '../inside/InsideProject';
+
 const code = 'https://github.com/MJ-Baltasar-Developer/pondo/blob/main/';
-export interface Layer {
-  name: string;
-  tech: string[];
-  text: string;
-  file: string;
-  href: string;
-}
-export const layers: Layer[] = [
+export const layers: InsideStep[] = [
   {
     name: 'Screens',
     tech: ['React', 'TypeScript'],

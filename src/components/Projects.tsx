@@ -1,3 +1,4 @@
+import { DaguiInside } from './dagui-inside/DaguiInside';
 import { PondoInside } from './pondo-inside/PondoInside';
 import { projects, type Project } from '../content';
 import { AmbientCanvas } from './AmbientCanvas';
@@ -61,6 +62,12 @@ export function Projects({ moving }: { moving: boolean }) {
             <ProjectLinks project={project} />
           </div>
         );
+        if (project.slug === 'dagui')
+          return (
+            <DaguiInside key="dagui" project={project} moving={moving}>
+              {text}
+            </DaguiInside>
+          );
         if (project.slug === 'pondo')
           return (
             <PondoInside key="pondo" project={project} moving={moving}>

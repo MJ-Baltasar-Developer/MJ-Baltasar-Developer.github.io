@@ -2,17 +2,13 @@
 // Three.js is large, so this file is imported only when a visitor opens the view.
 // It draws only while something moves.
 import * as THREE from 'three';
+import type { InsideScene } from '../inside/InsideProject';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const W = 3.2,
   D = 2,
   GAP = 0.88,
   THICK = 0.09;
-export interface PondoScene {
-  select(i: number): void;
-  close(done: () => void): void;
-  dispose(): void;
-}
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const part = (p: number, a: number, b: number) => ease(Math.min(1, Math.max(0, (p - a) / (b - a))));
 
@@ -21,7 +17,7 @@ export async function createScene(
   tags: HTMLElement[],
   onPick: (i: number) => void,
   onLost: () => void,
-): Promise<PondoScene> {
+): Promise<InsideScene> {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;

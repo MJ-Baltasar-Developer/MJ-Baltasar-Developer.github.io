@@ -123,7 +123,7 @@ export const projects: Project[] = [
     version: '0.0.3',
     summary: 'A 3D dependency auditor for computer science thesis projects.',
     detail:
-      'Shows the health and security risks of every package a project uses. Scanning runs in native code and works offline.',
+      'Shows the health and security risks of every package a project uses. Scanning runs in native code, and security checks can work offline once the database is downloaded.',
     platforms: 'Windows, macOS',
     stack: ['Rust', 'Tauri', 'React', 'TypeScript', 'Three.js', 'SQLite'],
     image: {
