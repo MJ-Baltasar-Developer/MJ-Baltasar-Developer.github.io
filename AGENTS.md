@@ -9,13 +9,11 @@ A personal portfolio website for MJ Baltasar, hosted on GitHub Pages. It sits al
 - Be honest about AI use. Don't hide it, and don't overclaim.
 
 ## Decisions already made (don't ask again)
-- Name: MJ Baltasar. Title: "Software Developer / Programmer".
-- Style: 1960s TV-broadcast / atomic-age look ("The Broadcast"), the same as the README. Reuse its palette, fonts and animated SVGs in ~/github-profile/assets/, and read ~/github-profile/src/content.mjs for the approved copy. The approved README layout mockup is ~/github-profile/.superpowers/brainstorm/ (readme-layout-v8.html). Original artwork only: no Marvel or other studio IP.
+- Name on the site: Manuel James Baltasar. Role: "Software developer" (changed 2026-12-27).
+- Style (changed by MJ on 2026-12-27, replaces the TV "Broadcast" look on this site): professional but still creative. Projects come first. Keep MJ's two photos, an animated background per project, and the tech stack with real logos. The GitHub profile README still has the TV look. Original artwork only: no Marvel or other studio IP.
 - Content: don't mention any payments, Bitcoin or Lightning work, and don't show a university email.
 - Wording: from MJ's own answers, tightened only. Ask MJ for new copy; don't invent achievements.
-- 3D: the site should feel alive, with 3D animations (for example a 3D hero scene and motion on scroll). Do it in two steps:
-  1. Build the working site first (layout, content, the projects, responsive on phones).
-  2. Then add the 3D layer. Keep it fast: lazy-load it, respect prefers-reduced-motion, and fall back to static art on weak devices.
+- Motion: the site should feel alive. Backgrounds are 2D canvas, run only while on screen, stop with the "Pause motion" button, and start still for visitors who prefer reduced motion.
 
 ## How we work
 - The agent writes all the code. MJ wants to watch it being done first, so explain each step briefly as you go.
@@ -40,4 +38,4 @@ The main agent is the orchestrator. It plans, writes a brief for each job, hands
 - If a subagent can't be given its own model, tell MJ which model to switch to before that step. If it can't be made read-only, tell the worker in its brief not to edit files.
 
 ## Status
-- 2026-12-14: project created. Nothing designed or built yet. Next: design session (layout, sections, the 3D concept).
+See docs/progress.md.
