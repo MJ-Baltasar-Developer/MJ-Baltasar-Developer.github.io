@@ -34,7 +34,7 @@ describe('Look inside Pondo', () => {
     for (const [i, layer] of layers.entries()) {
       expect(pondo().getByText(layer.text)).toBeInTheDocument();
       expect(pondo().getByRole('link', { name: `See the code: ${layer.file}` })).toHaveAttribute('href', layer.href);
-      expect(scene.select).toHaveBeenLastCalledWith(i);
+      await waitFor(() => expect(scene.select).toHaveBeenLastCalledWith(i));
       if (i < layers.length - 1) fireEvent.click(pondo().getByRole('button', { name: 'Next layer' }));
     }
     fireEvent.click(pondo().getByRole('button', { name: 'Start again' }));
@@ -101,7 +101,7 @@ describe('Look inside DAGUI', () => {
     for (const [i, step] of steps.entries()) {
       expect(dagui().getByText(step.text)).toBeInTheDocument();
       expect(dagui().getByRole('link', { name: `See the code: ${step.file}` })).toHaveAttribute('href', step.href);
-      expect(scene.select).toHaveBeenLastCalledWith(i);
+      await waitFor(() => expect(scene.select).toHaveBeenLastCalledWith(i));
       if (i < steps.length - 1) fireEvent.click(dagui().getByRole('button', { name: 'Next step' }));
     }
     for (const check of checks) expect(dagui().getByText(check.name)).toBeInTheDocument();
