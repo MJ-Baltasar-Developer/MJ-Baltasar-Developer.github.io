@@ -5,6 +5,8 @@ Professional redesign, approved by MJ and published from `main` on 2026-12-27.
 - Text, projects, jobs and logos are all in `src/content.ts`. Page parts are in `src/components/`, all styling is in `src/styles/site.css`.
 - MJ decided not to show dates for the four jobs. Do not ask again.
 - Three.js and the TV, remote and channel code are removed. They remain in Git history before this change.
+- Pondo has a "Look inside" 3D view in `src/components/pondo-inside/`. Three.js loads only when it is opened. Phones and reduced motion get a still version. Its texts describe Pondo's real code, so recheck `layers.ts` when Pondo changes.
+- Next idea, not started: the same view for DAGUI. Later: collecting tech logos as 3D tokens. Rule: 3D is a bonus, never a gate before the work.
 - The four mockups are in the `portfolio-repo-professional` folder on MJ's PC, not committed. Never merge them.
 - Everything below this section, except the last log line, describes the older TV version.
 
@@ -39,3 +41,4 @@ Professional redesign, approved by MJ and published from `main` on 2026-12-27.
 - 2026-12-14: Designed, planned, built, reviewed, and verified the complete 2-step Broadcast portfolio site locally (Step 1 responsive static-first site + Step 2 lazy-loaded Three.js 3D layer; `21/21` tests passing, zero remote push).
 - 2026-12-18: Designed, planned, built, and polished the Full-Viewport CRT TV + Tactile 3D-Tilted Remote + Telltale Intro + Broadcast Dossier (CV) upgrade locally (`16/16` tests passing, clean Vite build, zero remote push).
 - 2026-12-27: Redesigned the site around shipped projects after comparing four mockups (MJ chose D). 23 tests pass, production build checked in Chrome at six widths, no axe violations on desktop or phone, all project links return 200. MJ approved publishing.
+- 2026-12-27: Added the "Look inside" 3D view to Pondo after MJ approved a mockup.

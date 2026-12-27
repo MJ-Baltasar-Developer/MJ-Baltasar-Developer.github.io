@@ -1,3 +1,4 @@
+import { PondoInside } from './pondo-inside/PondoInside';
 import { projects, type Project } from '../content';
 import { AmbientCanvas } from './AmbientCanvas';
 import { Tech, pointerTilt } from './shared';
@@ -41,12 +42,8 @@ export function Projects({ moving }: { moving: boolean }) {
   return (
     <section className="section" id="work">
       <h2>Shipped projects</h2>
-      {projects.map((project) => (
-        <article className="project" id={`project-${project.slug}`} key={project.slug}>
-          <div className={`plate plate-${project.slug}`} {...pointerTilt(moving)}>
-            <AmbientCanvas scene={project.slug} moving={moving} />
-            <img {...project.image} loading="lazy" />
-          </div>
+      {projects.map((project) => {
+        const text = (
           <div className="project-text">
             <span className={`badge badge-${project.status.toLowerCase()}`}>
               {project.status}
@@ -63,8 +60,23 @@ export function Projects({ moving }: { moving: boolean }) {
             </ul>
             <ProjectLinks project={project} />
           </div>
-        </article>
-      ))}
+        );
+        if (project.slug === 'pondo')
+          return (
+            <PondoInside key="pondo" project={project} moving={moving}>
+              {text}
+            </PondoInside>
+          );
+        return (
+          <article className="project" id={`project-${project.slug}`} key={project.slug}>
+            <div className={`plate plate-${project.slug}`} {...pointerTilt(moving)}>
+              <AmbientCanvas scene={project.slug} moving={moving} />
+              <img {...project.image} loading="lazy" />
+            </div>
+            {text}
+          </article>
+        );
+      })}
     </section>
   );
 }

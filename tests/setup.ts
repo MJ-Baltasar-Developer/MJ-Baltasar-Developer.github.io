@@ -2,9 +2,9 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 
-export function setReducedMotion(reduce: boolean) {
+export function setReducedMotion(reduce: boolean, phone = false) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
-    matches: query.includes('prefers-reduced-motion') && reduce,
+    matches: query.includes('prefers-reduced-motion') ? reduce : query.includes('max-width') && phone,
     media: query,
   }));
 }

@@ -1,0 +1,200 @@
+button.button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.look {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  background: #f0c14b;
+  border-color: #f0c14b;
+  color: #14231e;
+  box-shadow: 0 6px 18px #0006;
+}
+.look:hover {
+  background: #ffd978;
+}
+.project.inside {
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 40px;
+}
+.inside .plate {
+  height: 660px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.inside .plate > img {
+  width: 82%;
+  transform: none;
+}
+.inside .plate.mode-3d > img {
+  visibility: hidden;
+}
+.inside .ambient {
+  opacity: 0.3;
+}
+.stage3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.tag3d {
+  position: absolute;
+  left: -14px;
+  top: 0;
+  opacity: 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #06291fd9;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tag3d.on {
+  background: #f0c14b;
+  color: #14231e;
+}
+.hint {
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  color: #e5f3ec;
+  font-size: 14px;
+  pointer-events: none;
+}
+.panel {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  align-self: start;
+  padding-top: 12px;
+}
+.panel h3 {
+  font-size: 30px;
+}
+.panel ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.panel ol > li {
+  border-top: 1px solid var(--line);
+}
+.panel li > button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.panel li > button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.panel li.on > button {
+  font-weight: 700;
+}
+.panel li > div {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+.panel li a {
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.flat {
+  position: relative;
+  width: min(74%, 440px);
+  aspect-ratio: 1 / 1.05;
+}
+.sheet {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  align-items: end;
+  padding: 3%;
+  border-radius: 10px;
+  transform: perspective(1200px) rotateX(58deg) rotateZ(-14deg);
+  box-shadow: 0 14px 0 #0004;
+  font-size: clamp(16px, 4vw, 24px);
+  overflow: hidden;
+}
+.sheet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sheet-0 {
+  top: 0%;
+  z-index: 5;
+  background: #14231e;
+}
+.sheet-1 {
+  top: 12%;
+  z-index: 4;
+  background: #187a53;
+  color: #fff;
+}
+.sheet-2 {
+  top: 28%;
+  z-index: 3;
+  background: #2f78c4;
+  color: #fff;
+}
+.sheet-3 {
+  top: 44%;
+  z-index: 2;
+  background: #f0c14b;
+}
+.sheet-4 {
+  top: 60%;
+  z-index: 1;
+  background: #e9f1ed;
+}
+.sheet.on {
+  outline: 4px solid #fff;
+}
+@media (max-width: 1000px) {
+  .project.inside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inside .plate {
+    height: 560px;
+  }
+}
+@media (max-width: 760px) {
+  .inside .plate {
+    height: 370px;
+  }
+  .look {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+/* Tablets stack the text under the model, so the model stays in view while the text scrolls. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .inside .plate {
+    position: sticky;
+    top: 12px;
+    z-index: 2;
+    height: 440px;
+  }
+}

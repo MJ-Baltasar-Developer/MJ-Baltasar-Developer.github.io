@@ -13,7 +13,7 @@ A personal portfolio website for MJ Baltasar, hosted on GitHub Pages. It sits al
 - Style (changed by MJ on 2026-12-27, replaces the TV "Broadcast" look on this site): professional but still creative. Projects come first. Keep MJ's two photos, an animated background per project, and the tech stack with real logos. The GitHub profile README still has the TV look. Original artwork only: no Marvel or other studio IP.
 - Content: don't mention any payments, Bitcoin or Lightning work, and don't show a university email.
 - Wording: from MJ's own answers, tightened only. Ask MJ for new copy; don't invent achievements.
-- Motion: the site should feel alive. Backgrounds are 2D canvas, run only while on screen, stop with the "Pause motion" button, and start still for visitors who prefer reduced motion.
+- Motion: the site should feel alive. 3D is a bonus a visitor opens, never a gate before the work, and it loads only on click. Backgrounds are 2D canvas, run only while on screen, stop with the "Pause motion" button, and start still for visitors who prefer reduced motion.
 
 ## How we work
 - The agent writes all the code. MJ wants to watch it being done first, so explain each step briefly as you go.
