@@ -16,19 +16,19 @@ describe('content', () => {
     });
   });
 
-  it('puts the live projects first and gives every project somewhere to go', () => {
+  it('puts the strongest projects first and gives every project somewhere to go', () => {
     expect(projects.map((p) => p.slug)).toEqual([
       'pondo',
+      'roxas',
+      'dagui',
       'moss-run',
       'kaioken-ag',
       'brannygoose',
-      'dagui',
-      'agentcompgui',
     ]);
     for (const p of projects) {
       expect(Boolean(p.live), p.name).toBe(p.status === 'Live');
-      for (const url of [p.live?.href, p.download, p.source].filter(Boolean)) expect(url).toMatch(/^https:\/\//);
-      expect(p.live ?? p.download, p.name).toBeTruthy();
+      for (const url of [p.live?.href, p.download, p.video, p.source].filter(Boolean)) expect(url).toMatch(/^https:\/\//);
+      expect(p.live ?? p.download ?? p.video, p.name).toBeTruthy();
     }
   });
 

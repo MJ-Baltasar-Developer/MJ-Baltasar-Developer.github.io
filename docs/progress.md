@@ -44,3 +44,4 @@ Professional redesign, approved by MJ and published from `main` on 2026-12-27.
 - 2026-12-27: Redesigned the site around shipped projects after comparing four mockups (MJ chose D). 23 tests pass, production build checked in Chrome at six widths, no axe violations on desktop or phone, all project links return 200. MJ approved publishing.
 - 2026-12-27: Added the "Look inside" 3D view to Pondo after MJ approved a mockup.
 - 2026-12-27: Added the DAGUI 3D view after MJ approved a mockup, and corrected the claim that all of its scanning works offline.
+- 2026-12-29: Added Roxas, removed AgentCompGUI and put the strongest projects first. 35 tests pass, build checked in Chrome on desktop and phone. MJ approved publishing.

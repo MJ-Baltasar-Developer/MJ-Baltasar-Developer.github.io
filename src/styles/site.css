@@ -374,8 +374,8 @@ a {
 .plate-dagui {
   background: #04182b;
 }
-.plate-agentcompgui {
-  background: #ebe3d0;
+.plate-roxas {
+  background: #d9604f;
 }
 @supports (animation-timeline: view()) {
   .moving .plate {

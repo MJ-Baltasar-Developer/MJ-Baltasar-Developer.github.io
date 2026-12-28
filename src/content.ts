@@ -4,7 +4,7 @@
 export type ProjectStatus = 'Live' | 'Released' | 'Beta';
 
 export interface Project {
-  slug: 'pondo' | 'moss-run' | 'kaioken-ag' | 'brannygoose' | 'dagui' | 'agentcompgui';
+  slug: 'pondo' | 'roxas' | 'dagui' | 'moss-run' | 'kaioken-ag' | 'brannygoose';
   name: string;
   status: ProjectStatus;
   version?: string;
@@ -16,6 +16,7 @@ export interface Project {
   /** Runs in the browser. Projects with a live link also appear in the opening screen. */
   live?: { href: string; label: string };
   download?: string;
+  video?: string;
   source?: string;
 }
 
@@ -61,6 +62,44 @@ export const projects: Project[] = [
     live: { href: 'https://pondo.mjbaltasar0428.workers.dev/app', label: 'Open the app' },
     download: `${pages}/pondo/`,
     source: `${github}/pondo`,
+  },
+  {
+    slug: 'roxas',
+    name: 'Roxas',
+    status: 'Released',
+    version: '0.10.0',
+    summary: 'A Claude Code plugin that learns your project first, then helps you build it.',
+    detail:
+      'It maps the code and the way a team already works, plans before building, and keeps one page of what is finished and what comes next. A local 3D island shows each helper and what it is doing.',
+    platforms: 'Claude Code plugin',
+    stack: ['JavaScript', 'Node.js', 'Three.js'],
+    image: {
+      src: './screenshots/roxas.webp',
+      width: 1280,
+      height: 732,
+      alt: 'Roxas 3D island at sunset with sample activity, showing helpers building a feature',
+    },
+    video: `${github}/roxas/blob/main/docs/video/roxas-launch.mp4`,
+    source: `${github}/roxas`,
+  },
+  {
+    slug: 'dagui',
+    name: 'DAGUI',
+    status: 'Beta',
+    version: '0.0.3',
+    summary: 'A 3D dependency auditor for computer science thesis projects.',
+    detail:
+      'Shows the health and security risks of every package a project uses. Scanning runs in native code, and security checks can work offline once the database is downloaded.',
+    platforms: 'Windows, macOS',
+    stack: ['Rust', 'Tauri', 'React', 'TypeScript', 'Three.js', 'SQLite'],
+    image: {
+      src: './screenshots/dagui.webp',
+      width: 1024,
+      height: 620,
+      alt: 'DAGUI showing a project’s packages as a glowing 3D sphere',
+    },
+    download: `${github}/DAGUI/releases`,
+    source: `${github}/DAGUI`,
   },
   {
     slug: 'moss-run',
@@ -115,43 +154,6 @@ export const projects: Project[] = [
       alt: 'BrannyGoose download page with a preview of the desktop app',
     },
     download: `${pages}/brannygoose-downloads/`,
-  },
-  {
-    slug: 'dagui',
-    name: 'DAGUI',
-    status: 'Beta',
-    version: '0.0.3',
-    summary: 'A 3D dependency auditor for computer science thesis projects.',
-    detail:
-      'Shows the health and security risks of every package a project uses. Scanning runs in native code, and security checks can work offline once the database is downloaded.',
-    platforms: 'Windows, macOS',
-    stack: ['Rust', 'Tauri', 'React', 'TypeScript', 'Three.js', 'SQLite'],
-    image: {
-      src: './screenshots/dagui.webp',
-      width: 1024,
-      height: 620,
-      alt: 'DAGUI showing a project’s packages as a glowing 3D sphere',
-    },
-    download: `${github}/DAGUI/releases`,
-    source: `${github}/DAGUI`,
-  },
-  {
-    slug: 'agentcompgui',
-    name: 'AgentCompGUI',
-    status: 'Released',
-    version: '0.0.5',
-    summary: 'Compares two AI coding agents side by side from their own local logs.',
-    detail: 'Shows tokens, cache reuse and context growth. 143 tests cover the core, and nothing leaves the computer.',
-    platforms: 'Linux',
-    stack: ['Rust', 'egui', 'SQLite'],
-    image: {
-      src: './screenshots/agentcompgui.webp',
-      width: 1200,
-      height: 700,
-      alt: 'AgentCompGUI listing sessions from two coding agents side by side',
-    },
-    download: `${github}/agentcompgui/releases`,
-    source: `${github}/agentcompgui`,
   },
 ];
 

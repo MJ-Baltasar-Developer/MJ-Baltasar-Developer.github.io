@@ -5,7 +5,7 @@ import { AmbientCanvas } from './AmbientCanvas';
 import { Tech, pointerTilt } from './shared';
 
 function ProjectLinks({ project }: { project: Project }) {
-  const { name, live, download, source } = project;
+  const { name, live, download, video, source } = project;
   return (
     <div className="links">
       {live && (
@@ -22,6 +22,11 @@ function ProjectLinks({ project }: { project: Project }) {
           aria-label={`Download ${name}`}
         >
           Download
+        </a>
+      )}
+      {video && (
+        <a className="button" href={video} target="_blank" rel="noreferrer" aria-label={`Watch the ${name} video`}>
+          Watch the video
         </a>
       )}
       {source && (

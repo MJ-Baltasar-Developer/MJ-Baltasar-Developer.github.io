@@ -175,15 +175,31 @@ const draws: Record<Scene, Draw> = {
       dot(g, a[0], a[1], 2 + (a[2] + 1) * 1.6);
     });
   },
-  agentcompgui: (g, w, h, t) => {
-    const n = Math.ceil(h / 30) + 1;
-    for (let i = 0; i < n; i++) {
-      const y = i * 30 + 6;
-      g.fillStyle = 'rgba(38,98,196,.42)';
-      const a = w * (0.16 + 0.3 * (0.5 + 0.5 * Math.sin(i * 2.1 + t * 0.7)));
-      g.fillRect(w / 2 - 4 - a, y, a, 16);
-      g.fillStyle = 'rgba(219,96,62,.45)';
-      g.fillRect(w / 2 + 4, y, w * (0.16 + 0.3 * (0.5 + 0.5 * Math.cos(i * 1.7 + t * 0.9))), 16);
+  roxas: (g, w, h, t) => {
+    // sunset over the bay, with parol stars drifting up
+    const sun = h * 0.5;
+    g.fillStyle = 'rgba(255,226,140,.55)';
+    dot(g, w * 0.72, sun, h * 0.3);
+    g.fillStyle = '#2b4a63';
+    g.fillRect(0, sun, w, h - sun);
+    for (let i = 0; i < 26; i++) {
+      const y = sun + 8 + R(i) * (h - sun),
+        L = 30 + R(i, 2) * 80;
+      g.fillStyle = 'rgba(255,196,110,.5)';
+      g.fillRect(wrap(R(i, 3) * w + t * (6 + R(i, 4) * 10), w + L) - L, y, L, 3);
+    }
+    for (let i = 0; i < 12; i++) {
+      const r = 8 + R(i, 5) * 12,
+        x = R(i, 6) * w + Math.sin(t * 0.6 + i) * 14,
+        y = wrap(R(i, 7) * h - t * (10 + r), h + 60) - 30;
+      g.fillStyle = ['#ffd35c', '#ff7566', '#62d9a8'][i % 3];
+      g.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const q = (k * Math.PI) / 5 - Math.PI / 2,
+          d = k % 2 ? r * 0.42 : r;
+        g.lineTo(x + Math.cos(q) * d, y + Math.sin(q) * d);
+      }
+      g.fill();
     }
   },
 };

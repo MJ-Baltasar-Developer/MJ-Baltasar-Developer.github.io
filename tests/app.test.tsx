@@ -29,7 +29,7 @@ describe('App', () => {
       expect(card.getByAltText(p.image.alt)).toHaveAttribute('src', p.image.src);
       for (const tech of p.stack) expect(card.getByText(tech)).toBeInTheDocument();
       const hrefs = card.getAllByRole('link').map((a) => a.getAttribute('href'));
-      expect(hrefs).toEqual([p.live?.href, p.download, p.source].filter(Boolean));
+      expect(hrefs).toEqual([p.live?.href, p.download, p.video, p.source].filter(Boolean));
       for (const a of card.getAllByRole('link')) expect(a).toHaveAttribute('rel', 'noreferrer');
     }
   });

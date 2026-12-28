@@ -2,7 +2,7 @@ import { act, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AmbientCanvas, type Scene } from '../src/components/AmbientCanvas';
 
-const scenes: Scene[] = ['rays', 'orbits', 'pondo', 'moss-run', 'kaioken-ag', 'brannygoose', 'dagui', 'agentcompgui'];
+const scenes: Scene[] = ['rays', 'orbits', 'pondo', 'moss-run', 'kaioken-ag', 'brannygoose', 'dagui', 'roxas'];
 let clearRect: ReturnType<typeof vi.fn>;
 let show: (visible: boolean) => void;
 let frames: FrameRequestCallback[];
